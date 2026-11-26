@@ -16,14 +16,14 @@ loggedInPage: async ({ page }, use) => {
     await use(page);
 },
 
-    appURL: async ({}, use) => {
-        await use(sauceDemoBaseURL);
-    },
+appURL: async ({}, use) => {
+    await use(sauceDemoBaseURL);
+},
 
-    productsPage: async ({loggedInPage}, use) => {
+productsPage: async ({loggedInPage}, use) => {
         const productsPage = new ProductsPage(loggedInPage);
         await use(productsPage); 
-    }
+}
 
 });
 export {expect};
