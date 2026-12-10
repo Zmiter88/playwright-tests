@@ -1,3 +1,5 @@
+import { sauceDemoBaseURL, sauceDemoPassword, sauceDemoUsername } from "../config/config";
+
 export type LoginTestData =
     | {
         testName: string;
@@ -17,9 +19,9 @@ export type LoginTestData =
 
 export const validUser = {
     testName: 'login with valid credentials',
-    username: 'standard_user',
-    password: 'secret_sauce',
-    expectedURL: 'https://www.saucedemo.com/inventory.html',
+    username: sauceDemoUsername,
+    password: sauceDemoPassword,
+    expectedURL: sauceDemoBaseURL + '/inventory.html',
     expectedType: 'URL'
 } satisfies LoginTestData;  // Sprawdza zgodność, zachowując bardziej precyzyjny typ obiektu. W tescie auth.setup był problem z polem expected
 
