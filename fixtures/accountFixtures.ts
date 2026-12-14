@@ -69,14 +69,10 @@ const deleteAccountResponse = await request.delete(`${automationExerciseBaseURL}
         }
     }
 );
-console.log('Delete status:', deleteAccountResponse.status());
-console.log('Delete content-type:', deleteAccountResponse.headers()['content-type']);
-console.log('Delete body:', await deleteAccountResponse.text());
-
-//const deleteAccountResponseBody: DeleteAccountResponse = await deleteAccountResponse.json();
-//expect(deleteAccountResponse.status()).toBe(200);
-//expect(deleteAccountResponseBody.responseCode).toBe(200);
-//expect(deleteAccountResponseBody.message).toBe('Account deleted!');
+const deleteAccountResponseBody: DeleteAccountResponse = await deleteAccountResponse.json();
+expect(deleteAccountResponse.status()).toBe(200);
+expect(deleteAccountResponseBody.responseCode).toBe(200);
+expect(deleteAccountResponseBody.message).toBe('Account deleted!');
     }
 }
 });
