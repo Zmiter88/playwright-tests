@@ -2,7 +2,7 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/github-actions-playwright]
   pull_request:
     branches: [main]
 
@@ -12,8 +12,10 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      SAUCEDEMO_BASE_URL: https://www.saucedemo.com
-      AUTOMATION_EXERCISE_BASE_URL: https://automationexercise.com
+      SAUCEDEMO_BASE_URL: ${{ vars.SAUCEDEMO_BASE_URL }}
+      AUTOMATION_EXERCISE_BASE_URL: ${{ vars.AUTOMATION_EXERCISE_BASE_URL }}
+      SAUCEDEMO_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
+      SAUCEDEMO_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
 
     steps:
       - name: Checkout repository
