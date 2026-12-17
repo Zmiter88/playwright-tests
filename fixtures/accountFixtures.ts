@@ -69,7 +69,6 @@ const deleteAccountResponse = await request.delete(`${automationExerciseBaseURL}
         }
     }
 );
-
 const deleteAccountResponseBody: DeleteAccountResponse = await deleteAccountResponse.json();
 expect(deleteAccountResponse.status()).toBe(200);
 expect(deleteAccountResponseBody.responseCode).toBe(200);

@@ -146,10 +146,10 @@ await page.route(`${automationExerciseBaseURL}/api/productsList`, async route =>
 await page.goto(`${automationExerciseBaseURL}`);
 const cookieConsentHelper = new CookieConsentHelper(page);
 await cookieConsentHelper.acceptCookies();
-const result = await page.evaluate(async () => {
-const response = await fetch(`${automationExerciseBaseURL}/api/productsList`);
-return await response.json();
-});
+const result = await page.evaluate(async (baseURL) => {
+    const response = await fetch(`${baseURL}/api/productsList`);
+    return await response.json();
+}, automationExerciseBaseURL);
 
 console.log(result.products[0].name);
 
